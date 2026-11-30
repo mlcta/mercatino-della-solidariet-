@@ -1,0 +1,134 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Il mercatino della solidarietà</title><style id="app-style">
+html,body{height:100%;margin:0;background:#0b1220;color:#eef3ff;font:16px system-ui,sans-serif;overflow:hidden;touch-action:none}
+#app,#v{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}
+#hs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.h{position:absolute;left:0;top:0;pointer-events:auto;min-width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:22px;border:2px solid #fff;background:rgba(20,130,90,.92);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 8px;cursor:pointer}
+.h span{font-size:12px;max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h.p{background:rgba(30,90,200,.92)}.h.c{background:rgba(180,120,0,.94)}.h.x{background:rgba(180,40,90,.94)}
+.h.z{min-width:16px;width:16px;height:16px;margin:-8px 0 0 -8px;padding:0;font-size:0;background:rgba(255,255,255,.6);border-width:1px}
+.bar{position:fixed;left:0;right:0;display:flex;gap:8px;align-items:center;padding:8px;pointer-events:none;z-index:5}
+.bar>*{pointer-events:auto}#top{top:env(safe-area-inset-top,0)}#bt{bottom:env(safe-area-inset-bottom,0);align-items:flex-end}
+.b{background:#1e3a5f;color:#fff;border:1px solid #4a7bb5;border-radius:10px;padding:8px 12px;font-size:15px;min-height:44px;margin:2px;cursor:pointer}.b.on{background:#2a7a4f}
+#tm{background:rgba(0,0,0,.55);padding:8px 12px;border-radius:10px}#tt{background:rgba(0,0,0,.45);padding:8px 12px;border-radius:10px;font-size:14px}
+#inv{display:flex;gap:6px;flex-wrap:wrap;max-width:55vw}#inv i{font-style:normal;background:rgba(0,0,0,.6);border:1px solid #8ab;border-radius:8px;padding:6px 9px;font-size:13px}
+#bb{position:fixed;left:50%;top:70px;transform:translateX(-50%);width:min(440px,90vw);background:#fffbe8;color:#222;border-radius:14px;padding:12px 14px;display:none;z-index:6;box-shadow:0 4px 18px #0008}
+#m,#st{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
+.card{background:#16243d;border:1px solid #4a7bb5;border-radius:16px;padding:18px;max-width:460px;width:100%;max-height:85%;overflow:auto}
+.card input,#ed input,#ed textarea{width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #6a8;background:#0b1220;color:#fff;font-size:16px;margin:4px 0}
+.sh{animation:sh .4s}@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.err{color:#ff8a8a;min-height:1.3em}#f{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .4s;z-index:8}
+#ed{position:fixed;right:0;top:60px;bottom:0;width:290px;background:#101a2e;overflow:auto;padding:10px;z-index:7;display:none;font-size:14px}
+@media(max-width:700px){#ed{top:auto;left:0;right:0;width:auto;height:42%}#inv{max-width:50vw}}
+#tz{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#000c;padding:10px 14px;border-radius:10px;display:none;z-index:10}
+@media(prefers-reduced-motion:reduce){#f{transition:none}.sh{animation:none}}
+</style></head><body><div id="app"></div><script type="application/json" id="tour-data">{"title":"Il mercatino della solidarietà: una seconda vita alle cose","scenes":[
+{"name":"Aula dei giochi","theme":"aula","yaw":0,"q":"Benvenuti in aula! Ecco i giochi da vendere al mercatino della solidarietà. Prima di venderli servono le schede tecniche sui materiali. Si parte!","hint":"Leggi la lavagna: il peso totale dei tre giochi, in kg, è il codice della porta del cortile.","hs":[
+{"id":"a1","type":"clue","label":"Bacheca della missione","yaw":-60,"pitch":35,"text":"Missione: per il mercatino della solidarietà dovete compilare 4 schede tecniche (plastica, metallo, carta, vetro) con proprietà, peso e tempo di degradazione. Le trovate tra la discarica green, il prato e il laboratorio.","q":"Ogni materiale nasconde un segreto: aprite bene gli occhi!"},
+{"id":"a2","type":"object","label":"Scatola dei giochi","yaw":-20,"pitch":-3,"item":"Scatola dei giochi","q":"Tre giochi usati, pronti per una seconda vita!"},
+{"id":"a3","type":"clue","label":"Lavagna dei pesi","yaw":60,"pitch":35,"text":"Pesiamo i tre giochi: puzzle 250 g, trenino 480 g, peluche 770 g. Quanti kg pesano in tutto? (1 kg = 1000 g)"},
+{"id":"a4","type":"object","label":"Calamita","yaw":100,"pitch":-5,"hid":1,"item":"Calamita","q":"Una calamita! Attira soltanto i metalli ferrosi."},
+{"id":"a5","type":"clue","label":"Raccolta differenziata","yaw":-160,"pitch":-3,"text":"Carta e cartone: bidone blu. Plastica e lattine: bidone giallo. Vetro: campana verde. Ricordate: i materiali puliti si riciclano meglio!"},
+{"id":"a6","type":"passage","label":"Porta del cortile","yaw":150,"pitch":15,"to":1,"lock":{"k":"code","a":["15","15kg"],"m":"Il tastierino vuole il peso totale dei giochi in kg (usa la virgola)."}}]},
+{"name":"Discarica green","theme":"disc","yaw":0,"q":"Siamo alla discarica green, l’isola ecologica! Qui i rifiuti diventano risorse.","hint":"Plastica: quante bottiglie da 25 g fanno 1 kg? Metallo: serve la calamita.","hs":[
+{"id":"b1","type":"clue","label":"Bidone giallo","yaw":-50,"pitch":3,"text":"Scheda tecnica PLASTICA: leggera, resistente, impermeabile. Non è biodegradabile: una bottiglia impiega, secondo le stime, centinaia di anni a degradarsi. Si ricicla in fibre per i pile. Cifra segreta: 4.","item":"Scheda: Plastica","q":"40 bottiglie in un chilo: che mucchio da riciclare!","lock":{"k":"code","a":["40"],"m":"Il bidone si apre con un codice: quante bottiglie da 25 g servono per fare 1000 g?"}},
+{"id":"b4","type":"clue","label":"Bidone blu","yaw":-35,"pitch":3,"text":"La carta si degrada in pochi mesi, ma per produrla servono alberi e acqua. Per 1 tonnellata di carta nuova servono circa 15 alberi (stima). Riciclare salva i boschi!"},
+{"id":"b3","type":"object","label":"Campana del vetro","yaw":-20,"pitch":3,"item":"Bottiglia di vetro","q":"Una bottiglia pulita: il vetro si ricicla all’infinito!"},
+{"id":"b2","type":"clue","label":"Rottami metallici","yaw":10,"pitch":5,"text":"Scheda tecnica METALLO: se la calamita lo attira è ferroso. Conduce calore ed elettricità, è resistente e si ricicla più volte senza perdere qualità. Cifra segreta: 2.","item":"Scheda: Metallo","lock":{"k":"item","i":"Calamita","m":"Servono la calamita per capire se sono ferrosi."}},
+{"id":"b5","type":"passage","label":"Torna in aula","yaw":165,"pitch":10,"to":0},
+{"id":"b6","type":"passage","label":"Sentiero verso il prato","yaw":-140,"pitch":10,"to":2,"lock":{"k":"item","i":"Scheda: Plastica","m":"Il cancello si apre solo con la scheda della plastica."}}]},
+{"name":"Prato","theme":"prato","yaw":0,"q":"Che aria pulita! Riciclando proteggiamo posti come questo.","hint":"Albero: 15 alberi per tonnellata, quanti per 4 tonnellate? Il cestino vuole una bottiglia di vetro.","hs":[
+{"id":"c1","type":"clue","label":"Grande albero","yaw":-40,"pitch":20,"text":"Scheda tecnica CARTA: fatta di fibre di legno, leggera, si strappa e brucia. Si ricicla 5-7 volte. Cifra segreta: 6.","item":"Scheda: Carta","lock":{"k":"code","a":["60"],"m":"Quanti alberi servono per 4 tonnellate di carta nuova, a 15 alberi per tonnellata?"}},
+{"id":"c2","type":"clue","label":"Cestino del vetro","yaw":40,"pitch":3,"text":"Scheda tecnica VETRO: trasparente, duro ma fragile, non assorbe i liquidi. Si ricicla all’infinito. Cifra segreta: 9.","item":"Scheda: Vetro","lock":{"k":"item","i":"Bottiglia di vetro","m":"Il cestino aspetta una bottiglia di vetro dalla discarica."}},
+{"id":"c3","type":"clue","label":"Panchina","yaw":100,"pitch":0,"text":"Questa panchina è fatta di plastica riciclata: una seconda vita alle cose!"},
+{"id":"c4","type":"passage","label":"Verso il laboratorio","yaw":160,"pitch":15,"to":3,"lock":{"k":"item","i":"Scheda: Carta","m":"Serve la scheda della carta per entrare."}},
+{"id":"c5","type":"passage","label":"Torna alla discarica","yaw":-130,"pitch":15,"to":1}]},
+{"name":"Laboratorio dei materiali","theme":"lab","yaw":0,"q":"Laboratorio dei materiali! Mettete insieme le quattro cifre segrete delle schede.","hint":"Il codice ha 4 cifre: Plastica, Metallo, Carta, Vetro, in questo ordine.","hs":[
+{"id":"d1","type":"clue","label":"Raccoglitore schede","yaw":0,"pitch":-3,"text":"Schede complete! Ogni scheda tecnica riporta materiale, peso, proprietà, tempo di degradazione e riciclabilità.","item":"Scheda completa","lock":{"k":"code","a":["4269"],"m":"Servono le 4 cifre segrete delle schede (Plastica, Metallo, Carta, Vetro)."}},
+{"id":"d2","type":"clue","label":"Tavolo esperimenti","yaw":-70,"pitch":-3,"text":"Prova di galleggiamento: il legno e la plastica leggera galleggiano, vetro e metallo affondano. Conta la densità: massa diviso volume."},
+{"id":"d3","type":"clue","label":"Bilancia","yaw":70,"pitch":-3,"text":"Nella scheda scrivi il peso in grammi e convertilo: 1 kg = 1000 g, quindi 2500 g = 2,5 kg."},
+{"id":"d4","type":"passage","label":"Verso il mercatino","yaw":150,"pitch":15,"to":4,"lock":{"k":"item","i":"Scheda completa","m":"Prima completa le schede nel raccoglitore."}},
+{"id":"d5","type":"passage","label":"Torna al prato","yaw":-140,"pitch":15,"to":2}]},
+{"name":"Mercatino della solidarietà","theme":"merc","yaw":0,"q":"Il mercatino della solidarietà! Ogni gioco venduto aiuta chi ha bisogno.","hint":"8 giochi a 2,50 € ciascuno: quanto incassi?","hs":[
+{"id":"e1","type":"clue","label":"Manifesto","yaw":-70,"pitch":20,"text":"Il ricavato va in beneficenza: ogni gioco riutilizzato è un rifiuto in meno e un aiuto in più. Questa è educazione civica!"},
+{"id":"e2","type":"clue","label":"Bancarella","yaw":70,"pitch":0,"text":"Su ogni gioco c’è il prezzo: 2,50 €. Hai 8 giochi da vendere."},
+{"id":"e3","type":"exit","label":"Cassa","yaw":0,"pitch":0,"q":"Missione compiuta: bravissimi!","lock":{"k":"code","a":["20","20euro"],"m":"La cassa chiede l’incasso di 8 giochi da 2,50 €."}},
+{"id":"e4","type":"passage","label":"Torna al laboratorio","yaw":150,"pitch":10,"to":3}]}]}</script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script id="app-script">
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D=JSON.parse($('#tour-data').textContent),N=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const IC={passage:'➡️',clue:'🔍',object:'✋',exit:'🚪'},CL={passage:'p',clue:'c',object:'',exit:'x'},W=2048,H=1024,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const TH={aula:{a:'#cfe8ff',b:'#fff3d6',wall:'#f4e3b8',zo:'#8a6a3a',g:'#c9a56b',i:[['win',-60],['win',60],['door',-150],['door',150],['desk',-20],['desk',100],['desk',-160]]},
+disc:{a:'#9fd4f5',b:'#e8f6ff',h:'#8fc98a',g:'#8d9a8a',i:[['bin',-50,'#ffd23f'],['bin',-35,'#3a86ff'],['bin',-20,'#2a9d8f'],['pile',10,'#b0b7bd'],['pile',70,'#7ac0e0'],['tree',165],['tree',-140]]},
+prato:{a:'#7cc4ff',b:'#d8f0ff',h:'#6cc36a',g:'#8fd96a',i:[['tree',-40],['bin',40,'#2a9d8f'],['bench',100],['tree',160],['tree',-130]]},
+lab:{a:'#dbeefa',b:'#eef6fa',wall:'#e4eef2',zo:'#8aa5b0',g:'#b9c9d3',i:[['win',-110],['win',110],['door',150],['door',-140],['desk',0],['desk',-70],['desk',70],['flask',-80,'#e63946'],['flask',10,'#2dc653'],['flask',-60,'#ffd23f']]},
+merc:{a:'#ffd6a0',b:'#fff1d8',h:'#e8b47a',g:'#d9c7a0',i:[['stall',-70,'#e63946'],['stall',0,'#2a9df4'],['stall',70,'#ffd23f'],['tree',150],['tree',-150]]}};
+function pano(t){const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),Y=H/2,T=TH[t];g.lineWidth=2;g.lineJoin='round';g.strokeStyle='rgba(30,30,45,.4)';
+const B=(x,y,w,h,f)=>{const q=g.createLinearGradient(x,y,x+w,y+h);q.addColorStop(0,'rgba(255,255,255,.25)');q.addColorStop(1,'rgba(0,0,0,.28)');g.fillStyle=f;g.fillRect(x,y,w,h);g.fillStyle=q;g.fillRect(x,y,w,h);g.strokeRect(x,y,w,h)},O=(x,y,r,f)=>{const q=g.createRadialGradient(x-r*.3,y-r*.3,r*.1,x,y,r);q.addColorStop(0,'rgba(255,255,255,.35)');q.addColorStop(1,'rgba(0,0,0,.25)');g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.fillStyle=q;g.fill();g.stroke()},L=(a,b,c2,d)=>{g.beginPath();g.moveTo(a,b);g.lineTo(c2,d);g.stroke()};
+const gr=g.createLinearGradient(0,0,0,Y);gr.addColorStop(0,T.a);gr.addColorStop(1,T.b);g.fillStyle=gr;g.fillRect(0,0,W,Y);
+if(T.wall){g.fillStyle=T.wall;g.fillRect(0,0,W,Y);B(0,Y-40,W,40,T.zo)}else for(let i=0;i<8;i++)[-W,0,W].forEach(o=>O(i*270+o+80,Y+20,230,T.h));
+g.fillStyle=T.g;g.fillRect(0,Y,W,Y);const fg=g.createLinearGradient(0,Y,0,H);fg.addColorStop(0,'rgba(0,0,0,.2)');fg.addColorStop(.3,'rgba(255,255,255,.08)');fg.addColorStop(1,'rgba(0,0,0,.32)');g.fillStyle=fg;g.fillRect(0,Y,W,Y);
+const it={tree:x=>{B(x-14,Y-90,28,120,'#8b5a2b');O(x,Y-130,75,'#3da35d');O(x-40,Y-95,45,'#4cb86b')},bin:(x,c)=>{B(x-42,Y-80,84,110,c);B(x-50,Y-96,100,20,'#444')},
+win:x=>{B(x-80,Y-280,160,170,'#9ad3ff');L(x,Y-280,x,Y-110);L(x-80,Y-195,x+80,Y-195)},door:x=>{B(x-60,Y-250,120,290,'#a0642a');O(x+36,Y-100,9,'#f2c230')},
+desk:x=>{B(x-100,Y+10,200,24,'#fff');B(x-90,Y+34,14,70,'#99a');B(x+76,Y+34,14,70,'#99a');B(x-40,Y-30,80,40,'#e5484d')},
+stall:(x,c)=>{B(x-110,Y-10,220,70,'#d9b38c');B(x-120,Y-170,240,50,c);B(x-110,Y-120,12,110,'#665');B(x+98,Y-120,12,110,'#665');O(x-50,Y-35,20,'#ffd166');B(x+10,Y-45,50,35,'#4cc9f0')},
+pile:(x,c)=>{O(x,Y+10,60,c);O(x+50,Y+30,45,'#9aa')},bench:x=>{B(x-80,Y-10,160,20,'#a0642a');B(x-80,Y-50,160,20,'#a0642a');B(x-70,Y+10,12,40,'#654');B(x+58,Y+10,12,40,'#654')},
+flask:(x,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(x-12,Y-70);g.lineTo(x+12,Y-70);g.lineTo(x+45,Y+5);g.lineTo(x-45,Y+5);g.closePath();g.fill();g.stroke()}};
+T.i.forEach(([k,d,c])=>{const x0=(d/360+.5)*W;[-W,0,W].forEach(o=>it[k](x0+o,c))});return c}
+let mode='play',cur=0,canEdit=false,preview=false,started=false,won=false,t0=0,inv=[],unl={},got={},seen={},lon=0,lat=0,fov=60,vx=0,vy=0,sel=null,art=null,ast=null,ren,scn,cam,mesh,els=[],tex={},tmr,bbT;
+const V3=THREE.Vector3,f3=new V3(),v3=new V3();
+const dv=(y,p,o)=>{y*=Math.PI/180;p*=Math.PI/180;return o.set(Math.cos(p)*Math.sin(y),Math.sin(p),-Math.cos(p)*Math.cos(y))};
+function texFor(s){const k=s.theme+(s.img||'');if(tex[k])return tex[k];const t=s.img?new THREE.TextureLoader().load('/_blob/'+s.img):new THREE.CanvasTexture(pano(s.theme));t.wrapS=THREE.RepeatWrapping;t.offset.x=.75;return tex[k]=t}
+function toast(m){const e=$('#tz');e.textContent=m;e.style.display='block';clearTimeout(e.t);e.t=setTimeout(()=>e.style.display='none',3500)}
+function say(t){if(!t||!started||mode!='play')return;const b=$('#bb');b.innerHTML='<b>🧑‍🔬 Prof Quantum</b><br>'+esc(t);b.style.display='block';clearTimeout(bbT);bbT=setTimeout(()=>b.style.display='none',9000)}
+function modal(h,after){const m=$('#m');m.innerHTML='<div class="card" id="cd">'+h+'<div><button class="b" id="mc">Chiudi</button></div></div>';m.style.display='flex';$('#mc').onclick=()=>{m.style.display='none';after&&after()};return m}
+function add(n){if(!inv.includes(n)){inv.push(n);$('#inv').innerHTML=inv.map(x=>'<i>'+esc(x)+'</i>').join('');toast('Nuovo oggetto: '+n)}}
+function hit(h){const lk=h.lock;if(lk&&lk.k!='none'&&!unl[h.id]){if(lk.k=='item'){if(inv.includes(lk.i)){unl[h.id]=1;buildHS()}else return modal('<p>🔒 '+esc(lk.m)+'</p>')}
+else{modal('<p>🔒 '+esc(lk.m)+'</p><input id="ci" autocomplete="off" placeholder="Scrivi la risposta"><div class="err" id="er"></div><button class="b" id="ok">Prova</button>');const go=()=>{const v=N($('#ci').value);if(lk.a.some(a=>N(a)==v)){unl[h.id]=1;$('#m').style.display='none';buildHS();act(h)}else{const c=$('#cd');c.classList.remove('sh');void c.offsetWidth;c.classList.add('sh');$('#er').textContent='Risposta sbagliata'}};$('#ok').onclick=go;$('#ci').onkeydown=e=>{if(e.key=='Enter')go()};return}}act(h)}
+function act(h){if(h.type=='passage')return go(h.to);
+if(h.type=='object'){got[h.id]=1;add(h.item);buildHS();return say(h.q)}
+if(h.type=='exit'){won=true;say(h.q);return showSt()}
+modal('<b>🧑‍🔬 Prof Quantum</b><p>'+esc(h.text)+'</p>');if(h.item&&!got[h.id]){got[h.id]=1;add(h.item)}say(h.q)}
+function go(i){$('#f').style.opacity=1;setTimeout(()=>{setScene(i);$('#f').style.opacity=0;if(started&&!seen[i]&&mode=='play'){seen[i]=1;say(D.scenes[i].q)}},RM?0:450)}
+function setScene(i){cur=i;const s=D.scenes[i];mesh.material.map=texFor(s);mesh.material.needsUpdate=true;lon=s.yaw||0;lat=0;vx=vy=0;sel=null;$('#tt').textContent=s.name;buildHS();ed()}
+function buildHS(){const L=$('#hs');L.innerHTML='';els=[];D.scenes[cur].hs.forEach(o=>{if(mode=='play'&&o.type=='object'&&got[o.id])return;const e=document.createElement('button');const lk=o.lock&&o.lock.k!='none'&&!unl[o.id]&&mode=='play';
+e.className='h '+CL[o.type]+(o.hid&&mode=='play'?' z':'');e.innerHTML=(lk?'🔒':IC[o.type])+(o.hid&&mode=='play'?'':'<span>'+esc(o.label)+'</span>');e.title=o.label;
+if(mode=='edit')e.onpointerdown=ev=>hdrag(ev,o);else e.onclick=()=>hit(o);L.appendChild(e);els.push([e,o])})}
+function place(){cam.getWorldDirection(f3);const w=innerWidth,h=innerHeight;els.forEach(([e,o])=>{dv(o.yaw,o.pitch,v3).multiplyScalar(100);if(v3.dot(f3)<=0){e.style.display='none';return}const p=v3.clone().project(cam);e.style.display='flex';e.style.transform='translate('+((p.x*.5+.5)*w)+'px,'+((-p.y*.5+.5)*h)+'px)'})}
+function loop(){requestAnimationFrame(loop);lon+=vx;lat=Math.max(-40,Math.min(40,lat+vy));vx*=.93;vy*=.93;dv(lon,lat,f3);cam.lookAt(f3);cam.fov=fov;cam.updateProjectionMatrix();ren.render(scn,cam);place()}
+function hdrag(e,o){e.stopPropagation();e.preventDefault();sel=o;ed();const m=ev=>{const r=$('#v').getBoundingClientRect(),n=new V3((ev.clientX-r.left)/r.width*2-1,-((ev.clientY-r.top)/r.height)*2+1,.5).unproject(cam).normalize();o.yaw=Math.atan2(n.x,-n.z)*180/Math.PI;o.pitch=Math.asin(n.y)*180/Math.PI},u=()=>{removeEventListener('pointermove',m);removeEventListener('pointerup',u)};addEventListener('pointermove',m);addEventListener('pointerup',u)}
+function showSt(){const s=$('#st'),n=D.scenes.length,hs=D.scenes.flatMap(x=>x.hs),it=new Set(hs.map(h=>h.item).filter(Boolean)).size;
+if(mode!='play'||(started&&!won)){s.style.display='none';return}
+if(won){const t=Math.floor((Date.now()-t0)/1000);s.innerHTML='<div class="card"><h2>🎉 Missione compiuta!</h2><p>Avete compilato le schede tecniche e portato i giochi al mercatino della solidarietà. Tempo: <b>'+String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')+'</b></p><button class="b" id="again">Gioca di nuovo</button></div>'}
+else s.innerHTML='<div class="card"><h2>'+esc(D.title)+'</h2><p>Aiuta Prof Quantum: compila le schede tecniche sui materiali di riciclo e porta i giochi al mercatino!</p><p>'+n+' stanze · '+hs.length+' punti da esplorare · '+it+' oggetti</p><button class="b" id="start">Inizia</button></div>';
+s.style.display='flex';const a=$('#again'),b=$('#start');if(a)a.onclick=reset;if(b)b.onclick=()=>{started=true;t0=Date.now();seen[cur]=1;s.style.display='none';say(D.scenes[cur].q)}}
+function reset(){inv=[];unl={};got={};seen={};started=false;won=false;$('#inv').innerHTML='';$('#bb').style.display='none';setScene(D.scenes.findIndex(()=>1));showSt()}
+function setMode(m){mode=m;$('#bt').style.display=m=='play'?'flex':'none';$('#sw').innerHTML=canEdit?'<button class="b'+(m=='play'?' on':'')+'" data-m="play">Gioca</button><button class="b'+(m=='edit'?' on':'')+'" data-m="edit">Modifica</button>':'';buildHS();ed();showSt()}
+function ed(){const p=$('#ed');p.style.display=mode=='edit'?'block':'none';if(mode!='edit')return;const s=D.scenes[cur],h=sel&&s.hs.includes(sel)?sel:null;
+p.innerHTML=(preview?'<p>Anteprima: non si salva</p>':'')+'<button class="b" id="sv">💾 Salva</button><label>Titolo<input data-f="t" value="'+esc(D.title)+'"></label><div>'+D.scenes.map((x,i)=>'<button class="b'+(i==cur?' on':'')+'" data-s="'+i+'">'+esc(x.name)+'</button>').join('')+'</div><label>Nome stanza<input data-f="n" value="'+esc(s.name)+'"></label><label>Battuta di benvenuto<input data-f="q" value="'+esc(s.q)+'"></label><label>Suggerimento (Aiuto)<input data-f="hi" value="'+esc(s.hint)+'"></label><label class="b" style="display:block">📷 Cambia foto 360°<input type="file" accept="image/*" hidden id="fl"></label>'+(s.img?'<button class="b" id="rv">↩ Stanza di esempio</button>':'')+'<h4>Punti (trascinali nel panorama)</h4>'+s.hs.map((x,i)=>'<button class="b'+(x==h?' on':'')+'" data-h="'+i+'">'+IC[x.type]+' '+esc(x.label)+'</button>').join('')+(h?'<label>Etichetta<input data-f="l" value="'+esc(h.label)+'"></label><label>Testo<textarea data-f="x" rows="4">'+esc(h.text||'')+'</textarea></label>':'')}
+async function up(file){try{const bm=await createImageBitmap(file),w=Math.min(4096,Math.max(bm.width,1024)),c=document.createElement('canvas');c.width=w;c.height=w/2;c.getContext('2d').drawImage(bm,0,0,w,w/2);const bl=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));
+if(preview||!ast)return toast('Anteprima: non si salva');const r=await ast.upload(bl,{type:'image/jpeg'});D.scenes[cur].img=r.id;setScene(cur);toast('Foto caricata: ricordati di salvare')}catch(e){toast('Foto non caricata')}}
+function build(){return '<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Il mercatino della solidarietà</title><style id="app-style">'+$('#app-style').textContent+'</style></head><body><div id="app"></div><script type="application/json" id="tour-data">'+JSON.stringify(D).replace(/</g,'\\u003c')+'<\/script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script><script id="app-script">'+$('#app-script').textContent+'<\/script></body></html>'}
+async function save(){if(preview||!art)return toast('Anteprima: non si salva');try{sessionStorage.setItem('tt',JSON.stringify({mode,cur,lon,lat}))}catch(e){}
+try{await art.publish(build())}catch(e){const c=e&&(e.code||e.message);if(/conflict/.test(c))toast('Qualcun altro ha salvato prima di te: la pagina si aggiorna.');else if(/not_writer|not_granted/.test(c)){canEdit=false;setMode('play');toast('Non puoi modificare: solo gioco.')}else if(/too_large/.test(c))toast('Il gioco è troppo grande: usa foto più leggere.');else toast('Salvataggio non riuscito.')}}
+async function caps(){if(!window.claude){preview=true;canEdit=true}else try{const u=await claude.use('user');art=await claude.use('artifact');ast=await claude.use('assets');canEdit=!!(u&&art&&await u.canEdit())}catch(e){canEdit=false}
+let r=null;try{r=JSON.parse(sessionStorage.getItem('tt'));sessionStorage.removeItem('tt')}catch(e){}
+if(r&&canEdit){setScene(r.cur);lon=r.lon;lat=r.lat;setMode(r.mode)}else setMode('play')}
+function init(){$('#app').innerHTML='<div id="v"><div id="hs"></div></div><div class="bar" id="top"><b id="tm">00:00</b><span id="tt"></span><span style="flex:1"></span><span id="sw"></span></div><div class="bar" id="bt"><div id="inv"></div><span style="flex:1"></span><button class="b" id="hp">💡 Aiuto</button><button class="b" id="rs">Ricomincia</button></div><div id="bb"></div><div id="m"></div><div id="f"></div><div id="st"></div><div id="ed"></div><div id="tz"></div>';
+ren=new THREE.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));$('#v').prepend(ren.domElement);scn=new THREE.Scene();cam=new THREE.PerspectiveCamera(fov,1,1,1100);
+mesh=new THREE.Mesh(new THREE.SphereGeometry(500,48,32).scale(-1,1,1),new THREE.MeshBasicMaterial());scn.add(mesh);
+const rz=()=>{ren.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};addEventListener('resize',rz);rz();
+const V=$('#v'),P=new Map(),dist=()=>{const a=[...P.values()];return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])};let pd=0;
+V.onpointerdown=e=>{if(e.target.closest('.h'))return;V.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);vx=vy=0;if(P.size==2)pd=dist();$('#bb').style.display='none'};
+V.onpointermove=e=>{const o=P.get(e.pointerId);if(!o)return;const dx=e.clientX-o[0],dy=e.clientY-o[1];P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size==2){const d=dist();fov=Math.max(30,Math.min(70,fov*pd/d));pd=d}else{const k=.12*fov/75;lon-=dx*k;lat+=dy*k;vx=-dx*k;vy=dy*k}};
+V.onpointerup=V.onpointercancel=e=>P.delete(e.pointerId);V.onwheel=e=>{fov=Math.max(30,Math.min(70,fov+e.deltaY*.05))};
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;({ArrowLeft:()=>lon-=4,ArrowRight:()=>lon+=4,ArrowUp:()=>lat+=4,ArrowDown:()=>lat-=4}[e.key]||(()=>0))()});
+$('#bb').onclick=()=>$('#bb').style.display='none';
+$('#hp').onclick=()=>modal('<b>💡 Aiuto</b><p>'+esc(D.scenes[cur].hint)+'</p>');
+$('#rs').onclick=()=>{const m=modal('<p>Vuoi ricominciare da capo?</p><button class="b" id="yes">Sì, ricomincia</button>');$('#yes').onclick=()=>{m.style.display='none';reset()}};
+$('#sw').onclick=e=>{const m=e.target.dataset.m;if(m)setMode(m)};
+const p=$('#ed');p.onclick=e=>{const t=e.target,d=t.dataset;if(t.id=='sv')save();else if(t.id=='rv'){delete D.scenes[cur].img;setScene(cur)}else if(d.s!=null)setScene(+d.s);else if(d.h!=null){sel=D.scenes[cur].hs[+d.h];ed()}};
+p.oninput=e=>{const f=e.target.dataset.f,s=D.scenes[cur];if(!f)return;const v=e.target.value;if(f=='t'){D.title=v}else if(f=='n'){s.name=v;$('#tt').textContent=v}else if(f=='q')s.q=v;else if(f=='hi')s.hint=v;else if(sel){if(f=='l'){sel.label=v;buildHS()}else sel.text=v}};
+p.onchange=e=>{if(e.target.id=='fl'&&e.target.files[0])up(e.target.files[0])};
+tmr=setInterval(()=>{if(started&&!won){const t=Math.floor((Date.now()-t0)/1000);$('#tm').textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}},500);
+setScene(0);setMode('play');loop();caps()}
+init();
+</script></body></html>
